@@ -13,12 +13,21 @@ export type Info = {
   deflator: ColumnTable
 }
 export type Entities = {[index: string]: {id: string; name: string; light: string; dark: string}}
+export type VariableMetadata = {
+  label: string
+  category: string
+  source_name: string
+  source_link?: string
+  description: string
+  unit: string
+}
 export type Metadata = {
   updated: string
   types: {[key: string]: VariableTypes}
-  select_variables: {section: string; variables: string[]}[]
+  select_variables: {section: string; description: string; variables: string[]}[]
   adjusters: {[key: string]: {label: string; applies_to: string; variable: string; function: string}}
   formula: FormulaSpec
+  variables: {[key: string]: VariableMetadata}
   variable_parts: {[key: string]: {label: string}}
   entities: Entities
 }
@@ -113,6 +122,7 @@ export function Data({children}: Readonly<{children?: React.ReactNode}>) {
             category: category ? translatePart(category, variable_parts) : '',
             full: makeFullLabel(id, variable_parts),
           },
+          metadata: meta.variables[category_id],
         }) as VariableInfo
         if (!(category_id in categories))
           categories[category_id] = {

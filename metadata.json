@@ -13,10 +13,15 @@
     "computed__more_than_last": "binary"
   },
   "select_variables": [
-    {"section": "Revenue", "variables": ["rev__"]},
-    {"section": "Expenditures", "variables": ["sp__"]},
+    {"section": "Revenue", "description": "Education revenue and funding sources.", "variables": ["rev__"]},
+    {
+      "section": "Expenditures",
+      "description": "Education spending, including spending by category.",
+      "variables": ["sp__"]
+    },
     {
       "section": "ECS Formula Components",
+      "description": "Official inputs and outputs of the ECS formula.",
       "variables": [
         "ecs__resident_students",
         "ecs__frpl_students",
@@ -35,6 +40,7 @@
     },
     {
       "section": "Computed Formula Components",
+      "description": "Recalculated ECS formula components that respond to changes in the model.",
       "variables": [
         "computed__resident_students",
         "computed__frpl_students",
@@ -48,6 +54,7 @@
     },
     {
       "section": "School Demographic and Performance",
+      "description": "Enrollment, demographic composition, academic proficiency, and graduation.",
       "variables": [
         "enrollment__total",
         "enrollment__by_race_pct",
@@ -56,7 +63,11 @@
         "grad4__graduation_rate"
       ]
     },
-    {"section": "Special Education", "variables": ["enrollment__by_program__sped", "swd__", "sped__"]}
+    {
+      "section": "Special Education",
+      "description": "Special education enrollment, spending, and student disability measures.",
+      "variables": ["enrollment__by_program__sped", "swd__", "sped__"]
+    }
   ],
   "formula": {
     "section": "ecs__",
@@ -93,57 +104,90 @@
         "step_size": 1,
         "value": 4
       },
-      "frpl": {"label": "A. Need weighting factor.", "category": "Primary Weight", "value": 0.3},
+      "frpl": {
+        "label": "A. Need weighting factor; Additional weight assigned to each FRPL-eligible student when calculating total need students.",
+        "category": "Primary Weight",
+        "value": 0.3
+      },
       "engl_mhi": {
-        "label": "B. Equalized net grand list per capita and median household income threshold.",
+        "label": "B. Equalized net grand list per capita and median household income threshold; Multiplier applied to the statewide median property wealth per capita and median household income in the wealth adjustment calculation. Increasing this value generally increases districts' calculated state aid ratios.",
         "category": "Primary Weight",
         "step_size": 0.1,
         "value": 1.35
       },
-      "engl": {"label": "C. Equalized net grand list per capita weight.", "category": "Primary Weight", "value": 0.7},
-      "mhi": {"label": "D. Median household income weight", "category": "Primary Weight", "value": 0.3},
+      "engl": {
+        "label": "C. Equalized net grand list per capita weight; Weight assigned to property wealth per capita in calculating the wealth adjustment factor.",
+        "category": "Primary Weight",
+        "value": 0.7
+      },
+      "mhi": {
+        "label": "D. Median household income weight; Weight assigned to median household income in calculating the wealth adjustment factor.",
+        "category": "Primary Weight",
+        "value": 0.3
+      },
       "non_alliance_min": {
-        "label": "E. Non-alliance district minimum aid ratio.",
+        "label": "E. Non-alliance district minimum aid ratio; Minimum base aid ratio for districts that are neither Alliance Districts nor Priority School Districts.",
         "category": "Primary Weight",
         "step_size": 0.01,
         "value": 0.01
       },
       "alliance_min": {
-        "label": "F. Non-alliance district minimum aid ratio.",
+        "label": "F. Non-alliance district minimum aid ratio; Minimum base aid ratio for Alliance Districts and Priority School Districts.",
         "category": "Primary Weight",
         "value": 0.1
       },
-      "foundation": {"label": "G. Foundation value.", "category": "Primary Funding", "step_size": 1000, "value": 11525},
+      "foundation": {
+        "label": "G. Foundation value; Base dollar amount per weighted student used to calculate the fully funded ECS grant.",
+        "category": "Primary Funding",
+        "step_size": 1000,
+        "value": 11525
+      },
       "foundation_adj": {
-        "label": "G2. Added proportion of the prior year's foundation amount.",
+        "label": "G2. Added proportion of the prior year's foundation amount; Annual proportional increase to the previous year's foundation amount, beginning in the year specified by Prior Year Foundation After.",
         "category": "Primary Funding",
         "step_size": 0.1,
         "value": 0
       },
       "prior_foundation_after": {
-        "label": "G3. Year the foundation adjustment starts taking effect.",
+        "label": "G3. Year the foundation adjustment starts taking effect; First fiscal year in which the Foundation Adj parameter takes effect.",
         "category": "Primary Funding",
         "step_size": 1,
         "value": 2027
       },
-      "underfunded": {"label": "H. Adjustment for underfunded districts.", "category": "Primary Funding", "value": 1},
-      "overfunded": {"label": "I. Adjustment for overfunded districts.", "category": "Primary Funding", "value": 0},
-      "resident": {"label": "Resident student adjustment factor.", "category": "Secondary", "value": 0.6},
+      "underfunded": {
+        "label": "H. Adjustment for underfunded districts; Proportion of the positive difference between the fully funded grant and the prior-year entitlement that is added to the entitlement. A value of 1 closes the entire positive funding gap.",
+        "category": "Primary Funding",
+        "value": 1
+      },
+      "overfunded": {
+        "label": "I. Adjustment for overfunded districts; Proportion of the negative difference between the fully funded grant and the prior-year entitlement that is applied to the entitlement. A value of 0 prevents reductions from the prior year.",
+        "category": "Primary Funding",
+        "value": 0
+      },
+      "resident": {
+        "label": "Resident student adjustment factor; Percentage of total resident enrollment used as the threshold for calculating concentrated poverty.",
+        "category": "Secondary",
+        "value": 0.6
+      },
       "excess_resident": {
-        "label": "Excess resident student adjustment factor.",
+        "label": "Excess resident student adjustment factor; Additional student weight applied to FRPL students exceeding resident threshold defined by Resident.",
         "category": "Secondary",
         "step_size": 0.1,
         "value": 0.15
       },
-      "frpl_limit": {"label": "Free & reduced lunch limiter.", "category": "Poverty", "value": 0.75},
+      "frpl_limit": {
+        "label": "Free & reduced lunch limiter; FRPL enrollment share above which an additional concentrated-poverty adjustment is calculated.",
+        "category": "Poverty",
+        "value": 0.75
+      },
       "frpl_concentration": {
-        "label": "Free & reduced lunch concentration adjustment factor.",
+        "label": "Free & reduced lunch concentration adjustment factor; Additional student weight applied to the portion of resident enrollment exceeding the Free & Reduced Lunch Limit.",
         "category": "Poverty",
         "step_size": 0.1,
         "value": 0.05
       },
       "ell": {
-        "label": "English language literacy adjustment factor.",
+        "label": "English language literacy adjustment factor; Additional weight assigned to each English language learner when calculating total need students.",
         "category": "Secondary",
         "step_size": 0.1,
         "value": 0.25
@@ -163,13 +207,13 @@
         ]
       },
       "regional_bonus": {
-        "label": "Regional district bonus weight.",
+        "label": "Regional district bonus weight; Additional grant funding per student sent to a regional district, multiplied by the number of grades served by that district.",
         "category": "Secondary",
         "step_size": 100,
         "value": 100
       },
       "endowed_bonus": {
-        "label": "Endowed Academis bonus weight.",
+        "label": "Endowed Academis bonus weight; Additional grant funding per student sent to an eligible endowed academy, multiplied by the number of grades served.",
         "category": "Secondary",
         "step_size": 100,
         "value": 100
@@ -286,6 +330,296 @@
       "entitlement_no_alliance": "s.funding_adjustment+s.prior_entitlement",
       "entitlement": "!d.alliance_district_flag ? s.entitlement_no_alliance : row_max(d.actual_fy2017, s.prior_entitlement, s.entitlement_no_alliance)",
       "change": "s.entitlement-s.prior_entitlement"
+    }
+  },
+  "variables": {
+    "rev__rev": {
+      "label": "Revenue",
+      "category": "Revenue",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district/revenue-sources",
+      "description": "Education funding received or reported for districts, broken down by the source or revenue category selected in the interface",
+      "unit": "Dollars"
+    },
+    "rev__pct": {
+      "label": "Percent",
+      "category": "Revenue",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district/revenue-sources",
+      "description": "Education funding received or reported for districts, broken down by the source or revenue category selected in the interface",
+      "unit": "Percent"
+    },
+    "sp__total_expenditures": {
+      "label": "Total Expenditures",
+      "category": "Expenditures",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district",
+      "description": "Total expenditure by district. Excludes food services not funded by local funds, debt, capital (other than equipment), adult education, community services, and state contributions to Teachers' Retirement. Includes regular and special education. Based on data reported by school districts.",
+      "unit": "Dollars"
+    },
+    "sp__ppe": {
+      "label": "Per-Pupil Expenditure",
+      "category": "Expenditures",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district",
+      "description": "Reported expenditures for the selected function divided by the applicable pupil count. Pupil bases differ by function (e.g., enrolled plus outplaced students versus pupils transported).",
+      "unit": "Dollars"
+    },
+    "sp__pupils": {
+      "label": "Pupils",
+      "category": "Expenditures",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district",
+      "description": "October 1 student count used as the denominator for the selected expenditure function; may represent enrolled plus outplaced pupils, enrollment in district schools, or pupils transported.",
+      "unit": "Students"
+    },
+    "sp__exp": {
+      "label": "Expenditures",
+      "category": "Expenditures",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district",
+      "description": "Expenditures attributable to the selected function (e.g., instruction, administration, transportation, operations and maintenance), as reported in the district expenditure-by-function data.",
+      "unit": "Dollars"
+    },
+    "ecs__resident_students": {
+      "label": "Resident Students",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "# of resident students used as the starting enrollment count for ECS funding",
+      "unit": "Students"
+    },
+    "ecs__frpl_students": {
+      "label": "Free & Reduced Lunch Students",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "# of students eligible for free or reduced-price lunch",
+      "unit": "Students"
+    },
+    "ecs__concentrated_poverty_students": {
+      "label": "Concentrated Poverty Students",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "# of FRPL students that exceed 60% of total resident students",
+      "unit": "Students"
+    },
+    "ecs__ell_students": {
+      "label": "English Language Learners Students",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "# of English language learners in district",
+      "unit": "Students"
+    },
+    "ecs__total_need_students": {
+      "label": "Total Need Students",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Weighted # of students, incorporating the formula's adjustments for low-income students, concentrated poverty, and English language learners",
+      "unit": "Weighted Students"
+    },
+    "ecs__engl_3yr_avg": {
+      "label": "Equalized Net Grand List 3yr Average",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Three-year average of equalized taxable property wealth in the district",
+      "unit": "Dollars"
+    },
+    "ecs__median_household_income": {
+      "label": "Median Household Income",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Median household income for the district",
+      "unit": "Dollars"
+    },
+    "ecs__wealth_adjustment_factor": {
+      "label": "Wealth Adjustment Factor",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Factor derived from property wealth and income that determines the preliminary state aid share before applicable adjustments",
+      "unit": "Ratio"
+    },
+    "ecs__students_sent_to_regional_district": {
+      "label": "Students Sent to Regional District",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Number of students attending regional school districts",
+      "unit": "Students"
+    },
+    "ecs__students_sent_to_endowed_academies": {
+      "label": "Students Sent to Endowed Academies",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Number of students attending eligible endowed academies",
+      "unit": "Students"
+    },
+    "ecs__base_aid_ratio": {
+      "label": "Base Aid Ratio",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "State aid percentage determined from the ECS wealth calculation and applicable minimum and other adjustments",
+      "unit": "Ratio"
+    },
+    "ecs__fully_funded_grant": {
+      "label": "Fully Funded Grant",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Formula-based ECS grant before funding phase-in and hold-harmless adjustments",
+      "unit": "Dollars"
+    },
+    "ecs__entitlement": {
+      "label": "Entitlement",
+      "category": "ECS Formula Components",
+      "source_name": "ECS Spreadsheets by Fiscal Year",
+      "source_link": "https://github.com/DISSC-yale/ct-ed/tree/main/data/ecs_shells",
+      "description": "Final ECS grant entitlement after applicable funding adjustments and protections",
+      "unit": "Dollars"
+    },
+    "computed__resident_students": {
+      "label": "Resident Students",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Resident enrollment multiplied by the concentrated-poverty threshold factor (default: Resident students x 0.60) ",
+      "unit": "Students"
+    },
+    "computed__frpl_students": {
+      "label": "Free & Reduced Lunch Students",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Additional weighted students from the FRPL adjustment (default: FRPL students × 0.30)",
+      "unit": "Weighted Students"
+    },
+    "computed__ell_students": {
+      "label": "English Language Learners Students",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Additional weighted students from the ELL adjustment (default: ELL students × 0.25)",
+      "unit": "Weighted Students"
+    },
+    "computed__total_need_students": {
+      "label": "Total Need Students",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Recalculated weighted student population, including student-need adjustments",
+      "unit": "Weighted Students"
+    },
+    "computed__wealth_adjustment_factor": {
+      "label": "Wealth Adjustment Factor",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Recalculated preliminary aid ratio using municipal property wealth and household income",
+      "unit": "Ratio"
+    },
+    "computed__base_aid_ratio": {
+      "label": "Base Aid Ratio",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Recalculated preliminary aid ratio after applying the minimum aid floor, but before the separate PIC addition in the model",
+      "unit": "Ratio"
+    },
+    "computed__fully_funded_grant": {
+      "label": "Fully Funded Grant",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Recalculated grant based on the selected funding parameters and applicable bonuses",
+      "unit": "Dollars"
+    },
+    "computed__entitlement": {
+      "label": "Entitlement",
+      "category": "Computed Formula Components",
+      "source_name": "Calculated",
+      "source_link": "",
+      "description": "Recalculated ECS entitlement after the model's funding adjustments and protections",
+      "unit": "Dollars"
+    },
+    "enrollment__total": {
+      "label": "Enrollment, Total",
+      "category": "School Demographic and Performance",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/students/enrollment-dashboard",
+      "description": "Number of students reported by the district in the October 1 Public School Information System (PSIS) enrollment collection, grades PK–12; includes certain students educated in out-of-district placements.",
+      "unit": "Students"
+    },
+    "enrollment__by_race_pct": {
+      "label": "Enrollment, By Race Percent",
+      "category": "School Demographic and Performance",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/students/enrollment-dashboard",
+      "description": "Percentage of district enrollment in the selected race/ethnicity category, using the PSIS October enrollment count.",
+      "unit": "Percent"
+    },
+    "sbac__pct_prof_ela": {
+      "label": "Smarter Balanced Assessment, Percent proficiency English Language Arts/Literacy",
+      "category": "School Demographic and Performance",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/performance/smarter-balanced-achievement-participation",
+      "description": "Percentage of students with scored Smarter Balanced tests who met or exceeded the achievement standard (Levels 3 or 4) in English language arts/literacy; grades 3–8.",
+      "unit": "Percent"
+    },
+    "sbac__pct_prof_math": {
+      "label": "Smarter Balanced Assessment, Percent proficiency Math",
+      "category": "School Demographic and Performance",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/performance/smarter-balanced-achievement-participation",
+      "description": "Percentage of students with scored Smarter Balanced tests who met or exceeded the achievement standard (Levels 3 or 4) in mathematics; grades 3–8.",
+      "unit": "Percent"
+    },
+    "grad4__graduation_rate": {
+      "label": "Graduation 4-Year, Graduation Rate",
+      "category": "School Demographic and Performance",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/Performance/Four-Year-Graduation-Rates",
+      "description": "Percentage of students in the adjusted first-time ninth-grade cohort who earn a regular high-school diploma within four years; adjusted for qualifying transfers in and out.",
+      "unit": "Percent"
+    },
+    "enrollment__by_program__sped": {
+      "label": "Enrollment, By Program",
+      "category": "Special Education",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/students/enrollment-dashboard",
+      "description": "Enrollment reported under the Special Education program category (students with individualized education programs, or IEPs) in the PSIS October collection; excludes 504-only plans.",
+      "unit": "Students"
+    },
+    "swd__count": {
+      "label": "Students with Disabilities, Count",
+      "category": "Special Education",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/students/primary-disability/out-of-district?language=en_US",
+      "description": "Number of K–12 students with disabilities (including students with Services Plans) attending an educational setting other than the district’s schools. Reflects only students with disabilities for whom the district is fiscally responsible.",
+      "unit": "Students"
+    },
+    "swd__percent": {
+      "label": "Students with Disabilities, Percent",
+      "category": "Special Education",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/students/primary-disability/out-of-district?language=en_US",
+      "description": "Percentage of K–12 students with disabilities (including students with Services Plans) attending an educational setting other than the district’s schools. Reflects only students with disabilities for whom the district is fiscally responsible.",
+      "unit": "Percent"
+    },
+    "sped__amount": {
+      "label": "Special Education, Amount",
+      "category": "Special Education",
+      "source_name": "EdSight",
+      "source_link": "https://public-edsight.ct.gov/overview/per-pupil-expenditures-by-function---district/special-education-expenditures",
+      "description": "District special education spending for the selected expenditure type (e.g., salaries, benefits, tuition, transportation or purchased services), or total spending.",
+      "unit": "Dollars"
     }
   },
   "variable_parts": {

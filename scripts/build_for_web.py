@@ -48,16 +48,15 @@ if __name__ == "__main__":
         file.write(json.dumps(metadata, separators=(",", ":")).encode())
 
     # standardize variable names
-    data.drop(columns=["town_code", "district_name"], inplace=True)
-    data.rename(
+    data = data.drop(columns=["town_code", "district_name"])
+    data = data.rename(
         columns={
             "district_code": "district",
             "enrollment_total": "enrollment__total",
             "ppe_ext__ppe_total": "sp__ppe_total",
             "computed__ecs_entitlement_with_alliance_hh": "computed__entitlement",
             "computed__ecs_entitlement_without_alliance_hh": "computed__entitlement_no_alliance",
-        },
-        inplace=True,
+        }
     )
     races = [
         "black",

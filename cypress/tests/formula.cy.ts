@@ -10,8 +10,8 @@ const deflator = deflatorTable()
 
 describe('tests formula', () => {
   it('aligns with pre-calculated version', () => {
-    cy.fixture('../../metadata.json', 'utf8').then(async content => {
-      const meta = JSON.parse(content) as Metadata
+    cy.readFile('metadata.json', 'utf8').then(async content => {
+      const meta = content as Metadata
       meta.formula.params.calculated_prior_after.value = 2028
       const formula = new Formula(meta.formula, {
         entity: 'general__district',

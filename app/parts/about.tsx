@@ -1,16 +1,52 @@
 import {Close} from '@mui/icons-material'
-import {Dialog, DialogContent, DialogTitle, IconButton, Stack, Typography} from '@mui/material'
-import {useContext} from 'react'
-import {DataContext, Resources} from '../data/load'
+import {Box, Dialog, DialogContent, DialogTitle, IconButton, Paper, Stack, Typography} from '@mui/material'
+import {useContext, useMemo} from 'react'
+import {DataContext, Resources, type VariableMetadata} from '../data/load'
 import Link from 'next/link'
+
+function VariableCard({id, info}: {id: string; info: VariableMetadata}) {
+  return (
+    <Paper key={id} sx={{p: 1}}>
+      <Typography sx={{fontWeight: 'bold'}}>{info.label}</Typography>
+      <Box sx={{pl: 1}}>
+        <Stack spacing={1} direction="row" sx={{opacity: 0.8, pb: 1}}>
+          <Typography variant="caption">
+            <b>ID:</b> {id}
+          </Typography>
+          <Typography variant="caption">
+            <b>Unit:</b> {info.unit}
+          </Typography>
+          <Typography variant="caption">
+            <b>Source:</b>{' '}
+            {info.source_link ?
+              <Link href={info.source_link} target="_blank" rel="noreferrer">
+                {info.source_name}
+              </Link>
+            : info.source_name}
+          </Typography>
+        </Stack>
+        <Typography>{info.description}</Typography>
+      </Box>
+    </Paper>
+  )
+}
 
 export function About({open, setOpen}: {open: boolean; setOpen: (open: boolean) => void}) {
   const {meta} = useContext(DataContext) as Resources
   const close = () => setOpen(!open)
+  const variables = useMemo(() => {
+    const sections: {[key: string]: React.JSX.Element[]} = {}
+    Object.keys(meta.variables).map(id => {
+      const info = meta.variables[id]
+      if (!(info.category in sections)) sections[info.category] = []
+      sections[info.category].push(<VariableCard key={id} id={id} info={info} />)
+    })
+    return sections
+  }, [meta.variables])
   return (
     <>
       {open && (
-        <Dialog open={open} onClose={close}>
+        <Dialog open={open} onClose={close} fullWidth maxWidth="lg">
           <DialogTitle sx={{pt: 1, pb: 1}}>About</DialogTitle>
           <IconButton
             aria-label="close export menu"
@@ -23,7 +59,7 @@ export function About({open, setOpen}: {open: boolean; setOpen: (open: boolean) 
           >
             <Close />
           </IconButton>
-          <DialogContent sx={{maxWidth: '100%', pt: 1}}>
+          <DialogContent sx={{pt: 1}}>
             <Stack spacing={1}>
               <Typography>
                 This site was made by the{' '}
@@ -140,6 +176,15 @@ export function About({open, setOpen}: {open: boolean; setOpen: (open: boolean) 
                 <code>.25</code>, but before 2022 it was set to <code>.15</code>, so any entered <code>ell</code> value
                 is adjusted by <code>-.1</code> in each year before 2022.
               </Typography>
+              <Typography variant="h5">Variables</Typography>
+              <Stack spacing={1}>
+                {Object.keys(variables).map(category => (
+                  <Box key={category}>
+                    <Typography variant="h6">{category}</Typography>
+                    <Stack spacing={1}>{variables[category]}</Stack>
+                  </Box>
+                ))}
+              </Stack>
             </Stack>
           </DialogContent>
         </Dialog>

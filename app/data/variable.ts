@@ -2,6 +2,7 @@ import {addFunction, addWindowFunction, type ColumnTable} from 'arquero'
 import type {AggregateOperator} from 'arquero/dist/types/op/aggregate-functions'
 import {statistics} from 'echarts-stat'
 import type {LineAgg} from './view'
+import type {VariableMetadata} from './load'
 
 export type VariableTypes =
   | 'time'
@@ -20,6 +21,7 @@ export type VariableInfo = {
   parts: {section: string; variable: string; category: string}
   labels: {section: string; variable: string; category: string; full: string}
   category?: Category
+  metadata?: VariableMetadata
 }
 
 export type Category = {

@@ -82,6 +82,17 @@ function FieldControls({
         sx={{'& li': {p: 0}}}
         getOptionLabel={option => option.labels.variable}
         groupBy={option => option.labels.section}
+        renderOption={(props, option) => {
+          const {key, ...optionProps} = props
+          const info = option.firstInstance
+          return info && info.metadata ?
+              <Tooltip key={key} title={info.metadata.description} placement="left">
+                <li {...optionProps}>{option.labels.variable}</li>
+              </Tooltip>
+            : <li key={key} {...optionProps}>
+                {option.labels.variable}
+              </li>
+        }}
         renderInput={params => <TextField {...params} label="Variable" />}
         filterOptions={filterOptions}
         value={categories[variable.id]}
